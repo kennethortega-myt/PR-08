@@ -1,0 +1,49 @@
+<section class="section-flex secciones">
+  <article class="w-full">
+    <h1 class="titulo1">Documentos electorales</h1>
+    <h2 class="titulo2">Permite verificar documentos como actas, etc, etc.</h2>
+    <p>
+      Podemos habilitar o deshabilitar si un documento estará disponible o no.
+    </p>
+    <div class="card-shadow p-10-16">
+        <div class="d-flex filter-docs ">
+            <c-input 
+                label="Número de acta" 
+                placeholder="Digite número"
+                [minlength]="1"
+                [maxlength]="6"
+                [regex]=regexNumber                
+                [appRegularexp]="allowedKeysNumero">
+            </c-input>
+            <c-select 
+                label="Tipo de elección" 
+                placeholder="SELECCIONE"
+                [options]="optionsEleccion">
+            </c-select>
+            <button class="button_estilo2">Buscar</button>
+        </div>
+        <hr>
+        <h2 class="titulo2">Resultado de búsqueda</h2>
+        <div class="d-flex lista-resultados">
+            <ul class="d-flex pseudo-list">
+                <li>
+                    <img src="assets/icons/tipos-eleccion/ico-presidencial-min.svg" alt="Presidencial">
+                    <p><strong>758456</strong><span>Acta de escrutinio</span></p>
+                    <button class="button_estilo2">Deshabilitar</button>
+                </li>
+                <li>
+                    <img src="assets/icons/tipos-eleccion/ico-presidencial-min.svg" alt="Presidencial">
+                    <p><strong>758456</strong><span>Acta de instalación y sufragio</span></p>
+                    <button class="button_estilo2">Deshabilitar</button>
+                </li>
+            </ul>
+            <div class="monigote-box">
+                <div class="monigote personaje-anuncio">
+                    <p>Busca el número de acta cuya imagen deseas deshabilitar.</p>
+                    <img src="assets/icons/personajes/monigote_01.svg" alt="Presidencial">
+                </div>
+            </div>
+        </div>
+    </div>
+  </article>
+</section>

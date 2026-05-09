@@ -1,0 +1,274 @@
+@use 'sass:map';
+@use '../../../variables.scss' as *;
+
+.tarjeta-candidato {
+  overflow: hidden;
+  border-radius: 18px;
+  background: map.get($colors, blanco);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+
+  &__cabecera {
+    position: relative;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 20px 16px 92px;
+  }
+
+  &__foto {
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    app-img{
+      padding-top: 10px;
+      img {
+        object-fit: contain;
+        display: block;
+        width: 90px;
+      }
+    }
+
+    
+  }
+
+  &__porcentaje {
+    font-size: 3.8rem;
+    line-height: 1;
+    font-weight: 700;
+    color: map.get($colors, azulOnpeOscuro);
+    letter-spacing: -0.5px;
+    text-align: center;
+  }
+
+  &__puesto {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60px;
+    height: 60px;
+    background: map.get($colors, celesteNombres);
+    color: map.get($colors, blanco);
+    font-size: 3rem;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    border-bottom-left-radius: 18px;
+  }
+
+  &__cuerpo {
+    min-height: 180px;
+    background: map.get($colors, grisClaro);
+    padding: 20px 10px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+  }
+
+  &__nombre {
+    margin: 0;
+    color: map.get($colors, celesteNombres);
+    font-size: 1.9rem;
+    line-height: 1.05;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  &__partido {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    app-img{
+      max-width: 45px;
+      img{
+        max-width: 100%;
+      }
+    }
+  }
+
+  &__simbolo {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  &__organizacion {
+    color: map.get($colors, grisMedio);
+    font-size: 1.4rem;
+    line-height: 1.25;
+    font-weight: 500;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+  }
+
+  &__pie {
+    padding: 18px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1px 1.1fr;
+    align-items: center;
+    gap: 18px;
+  }
+
+  &__bloque-votos,
+  &__bloque-porcentajes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__bloque-votos {
+    align-items: center;
+    text-align: center;
+  }
+
+  &__etiqueta {
+    font-size: 1.39rem;
+    color: map.get($colors, azulOnpeOscuro);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  &__valor {
+    font-size: 1.56rem;
+    line-height: 1;
+    color: map.get($colors, azulOnpeClaro);
+    font-weight: 600;
+  }
+
+  &__divisor {
+    width: 1px;
+    height: 34px;
+    background: map.get($colors, grisDisabled);
+    justify-self: center;
+  }
+
+  &__fila-dato {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 1.39rem;
+    color: map.get($colors, azulOnpeOscuro);
+
+    span{
+      color: map.get($colors, azulOnpeOscuro);
+    }
+
+    strong {
+      color: map.get($colors, azulOnpeClaro);
+      font-size: 1.56rem;
+      line-height: 1.2rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    & + & {
+      margin-top: 8px;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .tarjeta-candidato {
+    &__cabecera {
+      padding: 14px 70px 14px 86px;
+    }
+
+    &__divisor {
+      width: 100%;
+    }
+
+    &__fila-dato {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .tarjeta-candidato {
+    &__cabecera {
+      min-height: 92px;
+      padding: 12px 58px 12px 74px;
+      justify-content: end;
+    }
+
+    &__simbolo {
+      width: 24px;
+      height: 24px;
+    }
+
+    &__partido {
+      gap: 0.5rem;
+    }
+
+    &__foto {
+      width: 88px;
+
+      img {
+        max-width: 86px;
+        max-height: 86px;
+      }
+    }
+
+    &__porcentaje {
+      font-size: 2.78rem;
+    }
+
+    &__puesto {
+      width: 42px;
+      height: 42px;
+      font-size: 2rem;
+    }
+
+    &__cuerpo {
+      min-height: auto;
+      padding: 30px 16px 30px;
+      gap: 16px;
+    }
+
+    &__nombre {
+      font-size: 1.39rem;
+    }
+
+    &__organizacion {
+      font-size: 1.04rem;
+    }
+
+    &__pie {
+      padding: 16px;
+      gap: 6px;
+    }
+
+    &__valor {
+      font-size: 0.9549rem;
+    }
+
+    &__etiqueta {
+      font-size: 0.9549rem;
+    }
+
+    &__fila-dato {
+      gap: 6px;
+
+      span {
+        font-size: 0.9549rem;
+      }
+
+      strong {
+        font-size: 0.9549rem;
+      }
+    }
+  }
+}

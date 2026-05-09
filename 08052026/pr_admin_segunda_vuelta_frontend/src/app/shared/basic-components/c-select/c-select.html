@@ -1,0 +1,27 @@
+<div class="content-input-material">
+  @if (label()) {
+    <label class="label-input">{{ label() }}</label>
+  }
+
+  <mat-form-field appearance="outline" class="mfl">
+    @if (icon()) {
+      <mat-icon matPrefix class="icon-gris">{{ icon() }}</mat-icon>
+    }
+
+    <mat-select
+      [disabled]="disabled()"
+      [placeholder]="placeholder()"
+      [value]="model()"
+      (selectionChange)="onSelectionChange($event.value)"
+    >
+      @for (option of options(); track option.value) {
+        <mat-option [value]="option.value">
+          @if (option.icon) {
+            <mat-icon class="option-icon">{{ option.icon }}</mat-icon>
+          }
+          {{ option.label }}
+        </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>

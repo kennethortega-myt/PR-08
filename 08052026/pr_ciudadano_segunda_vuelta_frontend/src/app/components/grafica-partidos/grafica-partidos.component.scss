@@ -1,0 +1,33 @@
+@use 'sass:map';
+@use '../../../variables' as *;
+
+.the-most-voted {
+  background-color: map.get($colors, azulOnpeClaro);
+}
+
+.bar-tooltip {
+  width: 160px !important;
+  margin-left: -80px !important;
+  margin-top: -30px !important;
+  border-radius: 8px;
+  z-index: 999;
+}
+
+.button-right-especial {
+  opacity: 0;
+}
+
+.elector-foto .numero {
+  width: 58px;
+  border-radius: 50%;
+  background-color: map.get($colors, blanco);
+  border: 2px solid map.get($colors, grisDisabled);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: map.get($colors, grisCarbon);
+  box-sizing: border-box;
+}

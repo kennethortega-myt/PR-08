@@ -1,0 +1,77 @@
+@use 'sass:map';
+@use '../../../../../variables' as *;
+
+.sitemap-content {
+  padding: 0 15px;
+
+  nav {
+    background: none;
+    width: 100%;
+    position: unset;
+    height: auto;
+
+    li {
+      a,
+      button {
+        width: 100%;
+        background-color: inherit;
+        border: none;
+        font-weight: 300;
+        font-size: 1.2rem;
+        font-family: 'Poppins', Arial, sans-serif;
+        color: map.get($colors, azulOnpeOscuro);
+        transition: all 0.3s;
+        padding: 10px 15px 8px 8px;
+        text-align: left;
+
+        strong {
+          font-weight: 500;
+          margin-right: 8px;
+        }
+      }
+
+      &:hover a,
+      &:hover button {
+        background: map.get($colors, grisClaroSuave);
+        color: map.get($colors, azulOnpeOscuro);
+
+        &:hover {
+          color: map.get($colors, azulOnpeClaro);
+        }
+      }
+      ul {
+        border: 1px dashed map.get($colors, azulOnpeOscuro);
+        border-radius: 10px;
+        padding: 1rem;
+        li {
+          a,
+          button {
+            &:hover {
+              background: map.get($colors, azulFocus);
+              color: map.get($colors, blanco) !important;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: map.get($colors, azulOscuro);
+    margin: 2.5rem 0 0.5rem 0;
+  }
+
+  /* Estilos generales para a dentro de UL */
+  ul a,
+  ul button {
+    color: map.get($colors, azulOnpeOscuro);
+    transition: color 0.2s ease; // mejora UX
+
+    &:hover {
+      color: map.get($colors, azulOnpeClaro);
+      cursor: pointer;
+    }
+  }
+}

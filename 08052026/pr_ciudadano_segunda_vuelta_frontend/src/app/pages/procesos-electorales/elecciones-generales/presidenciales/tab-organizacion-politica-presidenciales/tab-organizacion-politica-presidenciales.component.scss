@@ -1,0 +1,48 @@
+@use 'sass:map';
+@use '../../../../../../variables' as *;
+
+.map-container {
+  position: relative;
+  min-height: 450px !important;
+  max-height: 600px !important;
+}
+
+.item-candidate {
+  gap: 6px;
+  .nombre {
+    flex: 1;
+    h2 {
+      font-size: 1.2rem;
+    }
+    p {
+      font-size: 1.2rem;
+    }
+  }
+}
+.item-candidate:hover {
+  background-color: map.get($colors, azulOnpeClaro);
+  cursor: pointer;
+}
+
+.item-candidate.activado {
+  background-color: map.get($colors, azulOnpeClaro);
+  .nombre {
+    h2 {
+      color: white;
+      font-weight: bold;
+    }
+    p {
+      color: white;
+    }
+  }
+}
+
+.presidenciales-org-pol {
+  padding-top: 0px !important;
+}
+
+.resultado-politico {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}

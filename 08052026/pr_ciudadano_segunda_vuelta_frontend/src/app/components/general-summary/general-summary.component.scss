@@ -1,0 +1,536 @@
+@use 'sass:map';
+@use '../../../variables.scss' as *;
+@property --angulo-actual {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.comparador-electoral {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 40px 24px;
+  height: 100%;
+  display: flex;
+
+  &__fondo {
+    position: absolute;
+    inset: 0;
+    background: url('/assets/img/bg/fondo_resumen_general.svg') center center / cover no-repeat;
+
+    z-index: 1;
+  }
+
+  &__contenido {
+    position: relative;
+    z-index: 2;
+    max-width: 1430px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 56px;
+  }
+}
+
+.tarjeta-candidato {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 16px;
+  position: relative;
+  overflow: visible;
+  animation: aparecerSubiendo 0.9s ease both;
+
+  &--izquierda {
+    justify-content: flex-start !important;
+
+    .tarjeta-candidato__info {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  &--derecha {
+    .tarjeta-candidato__info {
+      align-items: end;
+      text-align: right;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__porcentaje {
+    margin: 0;
+    font-size: 4.1667rem;
+    line-height: 1;
+    font-weight: 800;
+    color: map.get($colors, azulOnpeOscuro);
+    letter-spacing: -1px;
+
+    &--celeste {
+      color: map.get($colors, azulOnpeClaro);
+    }
+  }
+
+  &__linea {
+    width: 220px;
+    height: 5px;
+    border-radius: 50px;
+    background: map.get($colors, grisBorde);
+    margin: 10px 0 14px;
+  }
+
+  &__nombre {
+    margin: 0 0 16px;
+    font-size: 2.6042rem;
+    line-height: 1;
+    font-weight: 700;
+    color: map.get($colors, azulOnpeOscuro);
+    text-transform: uppercase;
+    word-break: break-word;
+
+    &--celeste {
+      color: map.get($colors, azulOnpeClaro);
+    }
+  }
+
+  &__partido {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  &__grupo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  &__simbolo {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    background: map.get($colors, blanco);
+    padding: 0px;
+    flex-shrink: 0;
+  }
+
+  &__detalle {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__organizacion {
+    margin: 0;
+    font-size: 1.2153rem;
+    font-weight: 600;
+    color: map.get($colors, grisMedio);
+    text-transform: uppercase;
+    line-height: 1.1;
+    max-width: 214px;
+  }
+
+  &__votos {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: map.get($colors, azulOnpeOscuro);
+
+    &--celeste {
+      color: map.get($colors, azulOnpeClaro);
+    }
+  }
+}
+
+.grafico-candidato {
+  --tamano: 250px;
+  --grosor: 60px;
+  --progreso: 0;
+  --tamano-foto: 170px;
+  --angulo-final: calc(var(--progreso) * 3.6);
+
+  position: relative;
+  width: var(--tamano);
+  height: var(--tamano);
+  min-width: var(--tamano);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+
+  &__anillo {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: 1;
+    background: conic-gradient(
+      from 0deg,
+      map.get($colors, azulOnpeOscuro) 0deg calc(var(--angulo-actual) * 1deg),
+      map.get($colors, grisSuave) calc(var(--angulo-actual) * 1deg) 360deg
+    );
+    animation: llenarAnillo 1.4s ease-out forwards;
+  }
+  &__centro {
+    position: absolute;
+    inset: var(--grosor);
+    border-radius: 50%;
+    background: map.get($colors, blanco);
+    z-index: 2;
+  }
+
+  /* FOTO */
+  &__foto-contenedor {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--tamano-foto);
+    height: var(--tamano-foto);
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: entradaFoto 0.8s ease-out both;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+  }
+
+  &__foto {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+  }
+
+  &__anillo-top {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    z-index: 4;
+    pointer-events: none;
+
+    background: conic-gradient(
+      from 0deg,
+      map.get($colors, azulOnpeOscuro) 0deg calc(var(--angulo-actual) * 1deg),
+      map.get($colors, grisSuave) calc(var(--angulo-actual) * 1deg) 360deg
+    );
+
+    animation: llenarAnillo 1.4s ease-out forwards;
+
+    -webkit-mask:
+      radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--grosor)),
+        map.get($colors, negro) calc(100% - var(--grosor) + 1px)
+      ),
+      linear-gradient(to bottom, transparent 0 48%, map.get($colors, negro) 48% 100%);
+    -webkit-mask-composite: source-in;
+
+    mask:
+      radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--grosor)),
+        map.get($colors, negro) calc(100% - var(--grosor) + 1px)
+      ),
+      linear-gradient(to bottom, transparent 0 48%, map.get($colors, negro) 48% 100%);
+    mask-composite: intersect;
+  }
+
+  &--azul {
+    .grafico-candidato__anillo,
+    .grafico-candidato__anillo-top {
+      background: conic-gradient(
+        from 0deg,
+        map.get($colors, azulOnpeOscuro) 0deg calc(var(--angulo-actual) * 1deg),
+        map.get($colors, grisSuave) calc(var(--angulo-actual) * 1deg) 360deg
+      );
+    }
+  }
+
+  &--celeste {
+    .grafico-candidato__anillo,
+    .grafico-candidato__anillo-top {
+      background: conic-gradient(
+        from 0deg,
+        map.get($colors, azulOnpeOscuro) 0deg calc(var(--angulo-actual) * 1deg),
+        map.get($colors, grisSuave) calc(var(--angulo-actual) * 1deg) 360deg
+      );
+    }
+  }
+}
+@media (max-width: 1280px) {
+  .tarjeta-candidato {
+    &__porcentaje {
+      font-size: 2.7778rem;
+    }
+    &__linea {
+      width: 180px;
+    }
+
+    &__nombre {
+      max-width: 260px;
+      font-size: 1.7361rem;
+    }
+
+    &__partido {
+      justify-content: center;
+      max-width: 280px;
+    }
+
+    &__organizacion {
+      font-size: 1.3889rem;
+    }
+
+    &__votos {
+      font-size: 1.4757rem;
+    }
+  }
+}
+@media (max-width: 1024px) {
+  .comparador-electoral {
+    padding: 32px 20px;
+  }
+
+  .comparador-electoral__contenido {
+    gap: 28px;
+  }
+
+  .tarjeta-candidato {
+    gap: 20px;
+
+    &__porcentaje {
+      font-size: 2.7778rem;
+    }
+    &__linea {
+      width: 180px;
+    }
+
+    &__nombre {
+      max-width: 260px;
+      font-size: 1.7361rem;
+    }
+  }
+
+  .grafico-candidato {
+    --tamano: 210px;
+    --grosor: 50px;
+    --tamano-foto: 150px;
+  }
+}
+@media (max-width: 960px) {
+  .grafico-candidato {
+    --tamano: 180px;
+    --grosor: 34px;
+    --tamano-foto: 140px;
+    order: 1;
+  }
+  .d-none-desktop {
+    display: flex !important;
+  }
+  .d-none-movil {
+    display: none;
+  }
+  .comparador-electoral {
+    min-height: auto;
+    padding: 24px 16px 36px;
+  }
+
+  .comparador-electoral__contenido {
+    min-height: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 60px;
+  }
+
+  .tarjeta-candidato {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+
+    &--izquierda,
+    &--derecha {
+      .tarjeta-candidato__info {
+        align-items: center;
+        text-align: center;
+      }
+    }
+    &__linea {
+      width: 450px;
+      margin-left: auto;
+      margin-right: auto;
+      order: 4;
+    }
+
+    &__nombre {
+      max-width: 100%;
+      font-size: 2.4306rem;
+      order: 3;
+      margin: 0 0 0px;
+    }
+
+    &__partido {
+      justify-content: center;
+      max-width: 100%;
+      order: 5;
+    }
+
+    &__organizacion {
+      font-size: 1.3889rem;
+      text-align: left;
+    }
+
+    &__votos {
+      font-size: 1.3889rem;
+    }
+    &__info {
+      display: contents;
+    }
+  }
+}
+@media (max-width: 768px) {
+  .comparador-electoral {
+    min-height: auto;
+    padding: 24px 16px 36px;
+  }
+
+  .comparador-electoral__contenido {
+    min-height: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .tarjeta-candidato {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+
+    &--izquierda,
+    &--derecha {
+      .tarjeta-candidato__info {
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    &__linea {
+      width: 200px;
+      margin: 0px;
+    }
+
+    &__nombre {
+      max-width: 360px;
+      font-size: 2.4306rem;
+    }
+
+    &__partido {
+      justify-content: center;
+      max-width: 280px;
+    }
+
+    &__organizacion {
+      font-size: 1.3889rem;
+    }
+
+    &__votos {
+      font-size: 1.4757rem;
+    }
+  }
+
+  .grafico-candidato {
+    --tamano: 180px;
+    --grosor: 34px;
+    --tamano-foto: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .comparador-electoral {
+    padding: 18px 12px 30px;
+  }
+
+  .tarjeta-candidato {
+    &__detalle {
+      gap: 0px;
+    }
+    &__porcentaje {
+      font-size: 3.125rem;
+    }
+
+    &__nombre {
+      font-size: 1.7361rem;
+      max-width: 300px;
+    }
+
+    &__partido {
+      max-width: 300px;
+      gap: 10px;
+    }
+
+    &__simbolo {
+      width: 42px;
+      height: 42px;
+    }
+
+    &__organizacion {
+      font-size: 1.3889rem;
+    }
+
+    &__votos {
+      font-size: 1.4757rem;
+    }
+  }
+
+  .grafico-candidato {
+    --tamano: 170px;
+    --grosor: 32px;
+    --tamano-foto: 150px;
+  }
+}
+
+@keyframes llenarAnillo {
+  from {
+    --angulo-actual: 0;
+  }
+  to {
+    --angulo-actual: var(--angulo-final);
+  }
+}
+
+@keyframes entradaFoto {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes aparecerSubiendo {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.d-none-desktop {
+  display: none;
+}

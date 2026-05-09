@@ -1,0 +1,102 @@
+@let candFirstKeyVotes = candidateFirst().totalVotosValidos === 1 ? 'comun.voto' : 'comun.votos';
+@let candSecondKeyVotes = candidateSecond().totalVotosValidos === 1 ? 'comun.voto' : 'comun.votos';
+<section class="comparador-electoral">
+  <div class="comparador-electoral__fondo"></div>
+  <div class="comparador-electoral__contenido">
+    <article class="tarjeta-candidato tarjeta-candidato--izquierda">
+      <div
+        class="grafico-candidato grafico-candidato--azul"
+        [ngStyle]="{ '--progreso': candidateFirst().porcentajeVotosValidos }"
+      >
+        <div class="grafico-candidato__anillo"></div>
+        <div class="grafico-candidato__centro"></div>
+        <div class="grafico-candidato__foto-contenedor">
+          <app-img
+            class="grafico-candidato__foto"
+            [src]="candidateFirst().urlCandidateImage"
+            [hasWrapper]="false"
+          ></app-img>
+        </div>
+        <div class="grafico-candidato__anillo-top"></div>
+      </div>
+      <div class="tarjeta-candidato__info">
+        <h2 class="tarjeta-candidato__porcentaje">
+          {{ candidateFirst().porcentajeVotosValidos | porcentajeFormat }}
+        </h2>
+        <div class="tarjeta-candidato__linea"></div>
+        <h3 class="tarjeta-candidato__nombre">{{ candidateFirst().nombreCandidato }}</h3>
+        <div class="tarjeta-candidato__partido">
+          <div class="tarjeta-candidato__grupo">
+            <img
+              class="tarjeta-candidato__simbolo"
+              [src]="candidateFirst().urlAgrupacionImage"
+              alt="Símbolo partido 2"
+            />
+            <div class="tarjeta-candidato__detalle">
+              <p class="tarjeta-candidato__organizacion">
+                {{ candidateFirst().nombreAgrupacionPolitica }}
+              </p>
+              <p class="tarjeta-candidato__votos d-none-desktop">
+                {{ candidateFirst().totalVotosValidos | numberFormatSeparator }}
+                {{ candFirstKeyVotes | translate }}
+              </p>
+            </div>
+          </div>
+          <p class="tarjeta-candidato__votos d-none-movil">
+            {{ candidateFirst().totalVotosValidos | numberFormatSeparator }}
+            {{ candFirstKeyVotes | translate }}
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <article class="tarjeta-candidato tarjeta-candidato--derecha">
+      <div class="tarjeta-candidato__info">
+        <h2 class="tarjeta-candidato__porcentaje">
+          {{ candidateSecond().porcentajeVotosValidos | porcentajeFormat }}
+        </h2>
+        <div class="tarjeta-candidato__linea"></div>
+        <h3 class="tarjeta-candidato__nombre">
+          {{ candidateSecond().nombreCandidato }}
+        </h3>
+        <div class="tarjeta-candidato__partido">
+          <div class="tarjeta-candidato__grupo">
+            <img
+              class="tarjeta-candidato__simbolo"
+              [src]="candidateSecond().urlAgrupacionImage"
+              alt="Símbolo partido 2"
+            />
+            <div class="tarjeta-candidato__detalle">
+              <p class="tarjeta-candidato__organizacion">
+                {{ candidateSecond().nombreAgrupacionPolitica }}
+              </p>
+              <p class="tarjeta-candidato__votos d-none-desktop">
+                {{ candidateSecond().totalVotosValidos | numberFormatSeparator }}
+                {{ candSecondKeyVotes | translate }}
+              </p>
+            </div>
+          </div>
+          <p class="tarjeta-candidato__votos d-none-movil">
+            {{ candidateSecond().totalVotosValidos | numberFormatSeparator }}
+            {{ candSecondKeyVotes | translate }}
+          </p>
+        </div>
+      </div>
+      <div
+        class="grafico-candidato"
+        [ngStyle]="{ '--progreso': candidateSecond().porcentajeVotosValidos }"
+      >
+        <div class="grafico-candidato__anillo"></div>
+        <div class="grafico-candidato__anillo-top"></div>
+        <div class="grafico-candidato__centro"></div>
+        <div class="grafico-candidato__foto-contenedor">
+          <app-img
+            class="grafico-candidato__foto"
+            [src]="candidateSecond().urlCandidateImage"
+            [hasWrapper]="false"
+          ></app-img>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

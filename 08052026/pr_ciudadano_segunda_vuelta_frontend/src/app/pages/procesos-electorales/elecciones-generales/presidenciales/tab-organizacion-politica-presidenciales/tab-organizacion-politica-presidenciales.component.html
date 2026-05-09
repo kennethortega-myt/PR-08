@@ -1,0 +1,65 @@
+<article class="cont-flex presidenciales-org-pol" *ngIf="isFinishFirstLoading">
+  <!-- Test Persona / Filtro / Mapa (Ini) -->
+  <div class="w-full d-flex space-between">
+    <div class="filtro">
+      <div style="height: 52px;">
+        <app-generic-filter-ubigeo
+          *ngIf="showMap"
+          class="w-100 n-p"
+          filterFunctionality="peru_and_international"
+          (applyFiltersEvent)="applyFiltersEvent($event)"
+        ></app-generic-filter-ubigeo>
+      </div>
+    </div>
+  </div>
+  <div class="w-30 pefima">
+    <div class="interno" *ngIf="showOnpePersonToInform">
+      <app-person-opne-no-information
+        class="onlyPc"
+        [personOnpeMessageType]="'select_one_politic_org'"
+      ></app-person-opne-no-information>
+    </div>
+    <div class="mapaContent">
+      <!-- -->
+      <ng-container *ngIf="showMap">
+        <div class="map-container">
+          <app-main-hot-map
+            [electionId]="electionID"
+            [tooltipType]="tooltipType"
+            [heatLegendTextType]="'type_2'"
+            [showIconTodos]="false"
+            [changeZoomLevelsToThree]="true"
+            (ubigeoParamsChanged)="ubigeoParamsChangedFromMapWithSpecialCase($event)"
+            (regionChanged)="changeRegionFromMap($event)"
+          ></app-main-hot-map>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  @let _canditatFirst = policitalOrganizationItemsPaginated[0];
+  @let _canditatSecond = policitalOrganizationItemsPaginated[1];
+  <div class="w-70 onlyPc">
+    <div class="resultado-politico" tabindex="0">
+      <onpe-card-political-organization
+        tabindex="0"
+        [class.active]="_canditatFirst.dniCandidato == selectedCandidato.dniCandidato"
+        [politicalOrganizationName]="_canditatFirst.nombreAgrupacionPolitica"
+        [politicalOrganizationImage]="_canditatFirst.urlAgrupacionImage"
+        [candidateName]="_canditatFirst.nombreCandidato"
+        [candidateImage]="_canditatFirst.urlCandidateImage"
+        [votesNumber]="getLocaleString(_canditatFirst.totalVotosValidos)"
+        (click)="selectThisCandidate(_canditatFirst)"
+      ></onpe-card-political-organization>
+      <onpe-card-political-organization
+        tabindex="0"
+        [class.active]="_canditatSecond.dniCandidato == selectedCandidato.dniCandidato"
+        [politicalOrganizationName]="_canditatSecond.nombreAgrupacionPolitica"
+        [politicalOrganizationImage]="_canditatSecond.urlAgrupacionImage"
+        [candidateName]="_canditatSecond.nombreCandidato"
+        [candidateImage]="_canditatSecond.urlCandidateImage"
+        [votesNumber]="getLocaleString(_canditatSecond.totalVotosValidos)"
+        (click)="selectThisCandidate(_canditatSecond)"
+      ></onpe-card-political-organization>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,65 @@
+<div class="content-input-material">
+  @if (label()) {
+    <label class="label-input">{{ label() }}</label>
+  }
+
+  <mat-form-field appearance="outline" class="mfl" [ngClass]="iconPosition()">
+    @if (icon() && iconPosition() === 'left') {
+      <img class="icon-azul" [src]="iconPath + icon() + '.svg'" alt="icono" />
+    }
+
+    <input
+      matInput
+      [value]="value()"
+      [attr.minlength]="minlength() || null"
+      [attr.maxlength]="maxlength() || null"
+      [type]="inputType()"
+      [placeholder]="placeholder()"
+      [required]="required()"
+      [disabled]="disabled()"
+      (input)="onInput($event)"
+      (blur)="markTouched()"
+      sceUppercase
+    />
+
+    @if (type() === 'password') {
+      <button
+        mat-icon-button
+        matSuffix
+        (click)="togglePasswordVisibility()"
+        tabindex="-1"
+        type="button"
+        class="toggle-visibility"
+      >
+        @if (hide()) {
+          <img
+            src="assets/images/icons/icon-visibility_off.svg"
+            alt="Ocultar contraseña"
+          />
+        } @else {
+          <img
+            src="assets/images/icons/icon-visibility.svg"
+            alt="Mostrar contraseña"
+          />
+        }
+      </button>
+    }
+
+    @if (type() === 'search') {
+      <button
+        mat-icon-button
+        matSuffix
+        (click)="toggleSearch()"
+        tabindex="-1"
+        type="button"
+        class="toggle-visibility"
+      >
+        <img src="assets/imagenes/iconos/icon-search.svg" alt="Buscar" />
+      </button>
+    }
+
+    @if (icon() && iconPosition() === 'right' && type() !== 'password') {
+      <img matSuffix class="icon-azul" [src]="iconPath + icon() + '.svg'" alt="icono" />
+    }  
+  </mat-form-field>
+</div>

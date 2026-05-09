@@ -1,0 +1,87 @@
+@use 'sass:map';
+@use '../../../variables' as *;
+
+// onpe-card-political-organization {
+//   &.active {
+//     border: 2px solid map.get($colors, azulFocus);
+//     border-radius: 24px;
+//   }
+// }
+.card-politico {
+  background: map.get($colors, blanco);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  cursor: pointer;
+  &.active {
+    border: 2px solid map.get($colors, azulFocus);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 24px;
+    font-weight: 600;
+    font-size: 1.13rem;
+    text-transform: uppercase;
+    min-height: 100px;
+
+    img {
+      width: 60px;
+      height: 60px;
+    }
+    span {
+      color: map.get($colors, grisMedio);
+      font-size: 1.74rem;
+      text-align: center;
+      flex: 1;
+      font-weight: 600;
+    }
+  }
+
+  &__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background: map.get($colors, grisClaroSuave);
+    padding: 20px;
+
+    .candidato {
+      padding: 0;
+      img {
+        width: 100px;
+      }
+    }
+
+    h3 {
+      color: map.get($colors, azulOnpeClaro);
+      font-size: 1.9rem;
+      line-height: 2.2rem;
+      text-align: center;
+      font-weight: 600;
+    }
+  }
+
+  &__footer {
+    padding: 12px;
+    text-align: center;
+    font-size: 1.74rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    color: map.get($colors, azulOnpeClaro);
+    strong {
+      font-size: 2.6rem;
+      font-weight: 600;
+    }
+  }
+}

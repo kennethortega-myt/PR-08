@@ -1,0 +1,42 @@
+<h3 class="tarjeta-resumen__titulo">{{ title() }}</h3>
+@if (!isTotalVotes()) {
+  <div class="tarjeta-resumen__contenido">
+    <div class="tarjeta-resumen__bloque">
+      <span class="tarjeta-resumen__etiqueta">{{ 'linea-voto.cantidadVotos' | translate }}:</span>
+      <strong class="tarjeta-resumen__valor">{{ votesNumber() }}</strong>
+    </div>
+    <div class="tarjeta-resumen__divisor"></div>
+    <div class="tarjeta-resumen__bloque tarjeta-resumen__bloque--datos">
+      <div class="tarjeta-resumen__fila">
+        <span>{{ 'linea-voto.votosValidos' | translate }}:</span>
+        <strong>{{ votesValidPercentage() }}</strong>
+      </div>
+      <div class="tarjeta-resumen__fila">
+        <span>{{ 'linea-voto.votosEmitidos' | translate }}:</span>
+        <strong>{{ votesEmittedPercentage() }}</strong>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="tarjeta-resumen__contenido tarjeta-resumen__contenido--total">
+    <div class="tarjeta-resumen__bloque tarjeta-resumen__bloque--centrado">
+      <span class="tarjeta-resumen__etiqueta">
+        * {{ 'linea-voto.votosValidos' | translate }}:
+      </span>
+      <div class="tarjeta-resumen__grupo-total">
+        <strong class="tarjeta-resumen__valor">{{ votesValidNumber() }}</strong>
+        <strong class="tarjeta-resumen__porcentaje">{{ votesEmittedPercentage() }}</strong>
+      </div>
+    </div>
+    <div class="tarjeta-resumen__divisor"></div>
+    <div class="tarjeta-resumen__bloque tarjeta-resumen__bloque--centrado">
+      <span class="tarjeta-resumen__etiqueta">
+        ** {{ 'linea-voto.votosEmitidos' | translate }}:
+      </span>
+      <div class="tarjeta-resumen__grupo-total">
+        <strong class="tarjeta-resumen__valor">{{ votesEmittedNumber() }}</strong>
+        <strong class="tarjeta-resumen__porcentaje">{{ votesEmittedPercentage() }}</strong>
+      </div>
+    </div>
+  </div>
+}

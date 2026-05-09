@@ -1,0 +1,42 @@
+<article
+  class="tarjeta-candidato"
+  [class.tarjeta-candidato--primero]="position() === 1"
+  [class.tarjeta-candidato--segundo]="position() === 2"
+>
+  <div class="tarjeta-candidato__cabecera">
+    <div class="tarjeta-candidato__foto">
+      <!-- <img [src]="candidateImage()" alt="Candidato" /> -->
+      <app-img alt="Candidato" [src]="candidateImage()" [hasWrapper]="false"></app-img>
+    </div>
+    <div class="tarjeta-candidato__porcentaje">{{ votesValidPercentage() }}</div>
+  </div>
+
+  <div class="tarjeta-candidato__cuerpo">
+    <h2 class="tarjeta-candidato__nombre">{{ candidateName() }}</h2>
+    <div class="tarjeta-candidato__partido">
+      <app-img alt="Partido" [src]="organizationImage()" [hasWrapper]="false"></app-img>
+      <span class="tarjeta-candidato__organizacion">{{ organizationName() }}</span>
+    </div>
+  </div>
+
+  <div class="tarjeta-candidato__pie">
+    <div class="tarjeta-candidato__bloque-votos">
+      <span class="tarjeta-candidato__etiqueta">
+        {{ 'tab-ubicacion-geografica-presidenciales.cantidad_votos' | translate }}:
+      </span>
+      <strong class="tarjeta-candidato__valor">{{ votesNumber() }}</strong>
+    </div>
+
+    <div class="tarjeta-candidato__divisor"></div>
+    <div class="tarjeta-candidato__bloque-porcentajes">
+      <div class="tarjeta-candidato__fila-dato">
+        <span>{{ 'tab-ubicacion-geografica-presidenciales.votos_validos' | translate }}:</span>
+        <strong>{{ votesValidPercentage() }}</strong>
+      </div>
+      <div class="tarjeta-candidato__fila-dato">
+        <span>{{ 'tab-ubicacion-geografica-presidenciales.votos_emitidos' | translate }}:</span>
+        <strong>{{ votesEmittedPercentage() }}</strong>
+      </div>
+    </div>
+  </div>
+</article>

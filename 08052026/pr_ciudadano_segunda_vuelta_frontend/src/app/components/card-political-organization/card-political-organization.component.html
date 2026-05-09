@@ -1,0 +1,17 @@
+<div class="card-politico__header">
+  <app-img alt="Candidato" [src]="politicalOrganizationImage()" [hasWrapper]="false"></app-img>
+  <span>{{ politicalOrganizationName() }}</span>
+</div>
+<div class="card-politico__cuerpo">
+  <app-img
+    class="candidato"
+    alt="Candidato"
+    [src]="candidateImage()"
+    [hasWrapper]="false"
+  ></app-img>
+  <h3>{{ candidateName() }}</h3>
+</div>
+<div class="card-politico__footer">
+  {{ 'tab-ubicacion-geografica-presidenciales.cantidad_votos' | translate }}:
+  <strong>{{ votesNumber() }}</strong>
+</div>

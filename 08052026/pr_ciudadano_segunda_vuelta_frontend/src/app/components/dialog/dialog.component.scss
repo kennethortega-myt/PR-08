@@ -1,0 +1,24 @@
+.popup-botones {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+
+    button {
+        height: 36px;
+        min-width: 100px;
+        flex: 1;
+        max-width: 120px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        padding: 8px 15px;
+    }
+}
+
+.popup {
+  width: 100%;
+  max-width: 90vw;
+  box-sizing: border-box;
+}

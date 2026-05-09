@@ -1,0 +1,127 @@
+<article class="cont-flex">
+  <div class="sticky_ubigeo w-100">
+    <app-generic-filter-ubigeo
+      class="w-100 n-p"
+      [filterFunctionality]="'peru_intern_and_all_join'"
+      (applyFiltersEvent)="applyFiltersEvent($event)"
+    ></app-generic-filter-ubigeo>
+  </div>
+  <!-- GRAFICA DE BARRAS CON SUS FILTROS -->
+  <div class="w-100 mt-1">
+    <div class="panel-resultados">
+      <div class="panel-resultados__contenedor">
+        <div class="panel-resultados__izquierda">
+          <div class="panel-resultados__fila-superior">
+            <onpe-card-candidate
+              [position]="candidateFirst.posicion"
+              [candidateName]="candidateFirst.nombreCandidato"
+              [candidateImage]="candidateFirst.urlCandidateImage"
+              [organizationName]="candidateFirst.nombreAgrupacionPolitica"
+              [organizationImage]="candidateFirst.urlAgrupacionImage"
+              [votesValidPercentage]="candidateFirst.porcentajeVotosValidos | porcentajeFormat"
+              [votesEmittedPercentage]="candidateFirst.porcentajeVotosEmitidos | porcentajeFormat"
+              [votesNumber]="candidateFirst.totalVotosValidos | numberFormatSeparator"
+            ></onpe-card-candidate>
+            <onpe-card-candidate
+              [position]="candidateSecond.posicion"
+              [candidateName]="candidateSecond.nombreCandidato"
+              [candidateImage]="candidateSecond.urlCandidateImage"
+              [organizationName]="candidateSecond.nombreAgrupacionPolitica"
+              [organizationImage]="candidateSecond.urlAgrupacionImage"
+              [votesValidPercentage]="candidateSecond.porcentajeVotosValidos | porcentajeFormat"
+              [votesEmittedPercentage]="candidateSecond.porcentajeVotosEmitidos | porcentajeFormat"
+              [votesNumber]="candidateSecond.totalVotosValidos | numberFormatSeparator"
+            ></onpe-card-candidate>
+            <aside class="panel-resultados__derecha">
+              <!-- <article class="panel-mapa">COLOCAR MAPA</article> -->
+              <!-- MAPA -->
+              <button class="button-map" *ngIf="esPantallaChica" (click)="toggleMapa()">
+                <div class="text-mapa">
+                  <img src="assets/img/icons/icon-mapa.svg" alt="" />
+                  <h5>{{ 'actas-por-ambito.VerMapaCalor' | translate }}</h5>
+                </div>
+                <div class="flecha_desplegar" [class.flecha_desplegado]="mostrarMapa2"></div>
+              </button>
+              <div
+                class="w-100 transition-map map-participacion"
+                [ngClass]="{
+                  'map-visible2': mostrarMapa2 || !esPantallaChica,
+                  'map-oculto': !mostrarMapa2 && esPantallaChica,
+                }"
+              >
+                <div
+                  class="bg-white-movil mapas map-container card-map-movil"
+                  style="width: 100%; max-height: 300px"
+                  (click)="$event.stopPropagation()"
+                  (keydown.enter)="$event.stopPropagation()"
+                  (mousedown)="$event.stopPropagation()"
+                >
+                  <app-main-hot-map
+                    [electionId]="electionID"
+                    (regionChanged)="changeRegionFromMap($event)"
+                    (ubigeoParamsChanged)="ubigeoParamsChangedFromMap($event)"
+                    [changeZoomLevelsToThree]="true"
+                  ></app-main-hot-map>
+                </div>
+              </div>
+              
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="panel-resultados__fila-inferior">
+    @let emptyVotesTitle =
+      ('tab-ubicacion-geografica-presidenciales.votos_blanco' | translate).toUpperCase();
+    @let nullVotesTitle =
+      ('tab-ubicacion-geografica-presidenciales.votos_nulos' | translate).toUpperCase();
+    @let totalVotesTitle =
+      ('tab-ubicacion-geografica-presidenciales.total_votos' | translate).toUpperCase();
+
+    <onpe-voting-line
+      [title]="emptyVotesTitle"
+      [votesNumber]="emptyVotes.totalVotosValidos | numberFormatSeparator"
+      [votesValidPercentage]="'-'"
+      [votesEmittedPercentage]="emptyVotes.porcentajeVotosEmitidos | porcentajeFormat"
+      (click)="detailTypeVotes(emptyVotes, emptyVotesTitle)"
+      (keydown.enter)="detailTypeVotes(emptyVotes, emptyVotesTitle)"
+    ></onpe-voting-line>
+    <onpe-voting-line
+      [title]="nullVotesTitle"
+      [votesNumber]="nullVotes.totalVotosValidos | numberFormatSeparator"
+      [votesValidPercentage]="'-'"
+      [votesEmittedPercentage]="nullVotes.porcentajeVotosEmitidos | porcentajeFormat"
+      (click)="detailTypeVotes(nullVotes, nullVotesTitle)"
+      (keydown.enter)="detailTypeVotes(nullVotes, nullVotesTitle)"
+    ></onpe-voting-line>
+    <onpe-voting-line
+      [isTotalVotes]="true"
+      [title]="totalVotesTitle"
+      [votesValidPercentage]="totalVotes.porcentajeVotosValidos | porcentajeFormat"
+      [votesEmittedPercentage]="totalVotes.porcentajeVotosEmitidos | porcentajeFormat"
+      [votesValidNumber]="totalVotes.totalVotosValidos | numberFormatSeparator"
+      [votesEmittedNumber]="totalVotes.totalVotosEmitidos | numberFormatSeparator"
+    ></onpe-voting-line>
+  </div>
+
+  <div
+    class="cont-flex justify-content-center"
+    *ngIf="
+      geographicalLocationNameItems.length == 0 && geographicalLocationNameFirstRequestIsLoaded
+    "
+  >
+    <app-person-opne-no-information
+      [personOnpeMessageType]="'criterios_no_valid'"
+    ></app-person-opne-no-information>
+  </div>
+  <app-resumen-total-votos
+    class="w-100"
+    *ngIf="geographicalLocationNameItems.length !== 0"
+  ></app-resumen-total-votos>
+  <section class="cont-flex cont-btn-flechas version-pc">
+    <button class="btn_after-2" (click)="scrollToTopSection()"></button>
+  </section>
+</article>

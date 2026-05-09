@@ -1,0 +1,134 @@
+@use "sass:map";
+@use '../../../variables.scss' as *;
+
+.tarjeta-resumen {
+  border-radius: 4px;
+  padding: 18px 20px;
+  background: map.get($colors, blanco);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+
+  &__titulo {
+    margin: 0 0 18px;
+    color: map.get($colors, azulOnpeOscuro);
+    font-size: 1.39rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  &__contenido {
+    display: grid;
+    grid-template-columns: 1fr 1px 1.1fr;
+    align-items: center;
+    gap: 18px;
+
+    &--total {
+      grid-template-columns: 1fr 1px 1fr;
+    }
+  }
+
+  &__bloque {
+    display: flex;
+    flex-direction: column;
+
+    &--datos {
+      gap: 8px;
+    }
+
+    &--centrado {
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &__etiqueta {
+    font-size: 1.39rem;
+    color: map.get($colors, azulOnpeOscuro);
+    margin-bottom: 6px;
+    line-height: 1.2;
+    text-align: center;
+  }
+  &__valor {
+    text-align: center;
+  }
+  &__valor,
+  &__porcentaje {
+    color: map.get($colors, azulOnpeClaro);
+    font-size: 1.56rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  &__grupo-total {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  &__fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    color: map.get($colors, azulOnpeOscuro);
+    font-size: 1.22rem;
+    line-height: 1.3rem;
+
+    span{
+      color: map.get($colors, azulOnpeOscuro);
+    }
+
+    strong {
+      color: map.get($colors, azulOnpeClaro);
+      font-size: 1.56rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  }
+
+  &__divisor {
+    width: 1px;
+    height: 42px;
+    background: map.get($colors, grisDisabled);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .tarjeta-resumen {
+    &__divisor {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .tarjeta-resumen {
+    &__titulo {
+      font-size: 0.9549rem;
+    }
+
+    &__contenido {
+      gap: 8px;
+    }
+
+    &__etiqueta {
+      font-size: 0.9549rem;
+    }
+
+    &__valor,
+    &__porcentaje {
+      font-size: 0.9549rem;
+    }
+
+    &__fila {
+      strong {
+        font-size: 0.9549rem;
+      }
+      span {
+        font-size: 0.9549rem;
+      }
+    }
+  }
+}

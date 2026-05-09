@@ -1,0 +1,108 @@
+@use 'sass:map';
+
+$colors: (
+  // === Azules institucionales ===
+  azulOnpeClaro: #2971B9, //Azul claro
+  azulOnpeOscuro: #003770, // Institucional 
+  azulOscuro: #002751,
+  azulFocus: #287ace, //Focus
+  azulEnlace: #005bac, 
+  azulPrimario: #003d8e,
+  azulCielo: #0172cf,
+
+  // === Celestes ===
+  celesteOnpe: #6DB2E2, //leyenda
+  celesteClaro: #85cdfd,
+  celesteInfo: #00abe3,
+  celesteSuave: #88bfe5,
+  celestePastel: #b7cbd7,
+  celesteFondo: #c0d5e1,
+  celesteAccento: #3d84ab,
+  celesteMedio: #93bfcf,
+  celesteAzulado: #afc2eb,
+  celesteHover: #3498db,
+  celesteListHover: #e3e8f0,
+  celesteNombres: #528BC5,
+
+  // === Rojos ===
+  rojoOnpe: #de0a16,
+  rojoAlerta: #ed1a39,
+  rojoError: #e92228,
+  rojoOscuro: #c50000,
+
+  // === Verdes ===
+  verdeExito: #55b776,
+  verdeOscuro: #186900,
+  verdeMenta: #14c2ac,
+
+  // === Amarillos / Naranjas ===
+  amarilloDorado: #ffb81c,
+  amarilloLimon: #d9e021,
+  amarilloMostaza: #ffc90e,
+  naranjaCalido: #ff6200,
+  naranjaAmbar: #e09340,
+
+  // === Grises (12 tonos, oscuro a claro) ===
+  grisNegro: #1d1d1d,
+  grisCarbon: #333333,
+  grisNegruzco: #444444,
+  grisOscuroMedio: #606060,
+  grisMedio: #707070,
+  grisTabla: #909090,
+  grisBorde: #CCCCCC,
+  grisDisabled: #d3d3d3,
+  grisSuave: #e5e5e5,
+  grisPendiente: #ECECEC,
+  grisClaro: #EEF2F3,
+  grisClaroSuave: #f1f1f1,
+
+  // === Blancos ===
+  blanco: #ffffff,
+  blancoHumo: #f8f8f8,
+  blancoMarfil: #f1f3f2,
+  blancoAzulado: #EEF2F3,
+  blancoHueso: #eeeeee,
+  blancoFrio: #ecf0f1,
+  blancoFondoAzul: #f0f5fb,
+  blancoLavanda: #faf9fd,
+  blancoAlgodon: #fafafa,
+  blancoNieve: #efefef,
+
+  // === Negros ===
+  negro: #000000,
+  grisAzuladoOscuro: #34495e,
+
+  // === Colores especiales ===
+  rosado: #ed1e79,
+  rosadoSuave: #ff97ba,
+  rosadoClaro: #fcc2fc,
+  morado: #913276,
+  moradoAzulado: #7874de,
+  rosadoOscuro: #cd5988,
+  caramelo: #b99b6c,
+  crema: #eddbc7,
+  oliva: #6a826a,
+  verdePastel: #b5f1cc,
+  verdeMentaClaro: #c1f6f1,
+  amarilloPastel: #e5fdd1,
+
+  // === Material UI ===
+  materialGris: #BABABA,
+  materialGrisTexto: #9B9FA3,
+  materialGrisOscuro: #212121,
+  materialVerde: #75BD43,
+  materialCelesteAlt: #6CB2E1,
+  materialAzulOscuro: #133670,
+  materialGrisClaro: #e0e0e0,
+  materialGrisMedio: #6e6e6e,
+  materialAzulAlt: #2170b6,
+  materialAzulSombra: #1c3856,
+  materialRojoError: #f44336,
+);
+
+// Variables para dimensiones de mapas
+$map-height-desktop: 400px;
+$map-height-mobile-large: 400px;
+$map-height-mobile-medium: 360px;
+$map-height-mobile-small: 350px;
+$map-min-height: 400px;

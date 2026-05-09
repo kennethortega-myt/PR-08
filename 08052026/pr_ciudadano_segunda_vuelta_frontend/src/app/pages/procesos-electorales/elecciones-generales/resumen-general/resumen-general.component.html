@@ -1,0 +1,28 @@
+<section class="contenido-nofixed" id="main-all-section">
+  <article class="w-100">
+    <h1 class="titulo1">
+      <span class="icono_titulo icon-ico_e_presidencial"></span> {{ electionDescriptionTitle }}
+    </h1>
+  </article>
+  <app-seccion-actas-resumen
+    class="actas-seccion"
+    [resumen]="resumen"
+    [showMainButtons]="true"
+    (seeDetailButtonAction)="verDetalle()"
+  ></app-seccion-actas-resumen>
+  <app-generic-filter-ubigeo
+    class="w-100 n-p"
+    [electionType]="electionType"
+    [filterFunctionality]="filterFunctionality"
+    (applyFiltersEvent)="applyFiltersEvent($event)"
+  ></app-generic-filter-ubigeo>
+
+  <div class="h-100" style="height: 100%; flex: 1; display: flex; width: 100%">
+    <onpe-general-summary
+      class="w-100"
+      [candidateFirst]="candidateFirst"
+      [candidateSecond]="candidateSecond"
+    ></onpe-general-summary>
+  </div>
+</section>
+<app-footer></app-footer>
